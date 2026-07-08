@@ -1,1 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ready2Clean | Brand Playbook v2.0</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Outfit:wght@500&family=Plus+Jakarta+Sans:wght@400&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
+    <style>
+        :root {
+            --primary-purple: #7038AB;
+            --hover-purple: #8B4FD1;
+            --action-yellow: #FCCF1D;
+            --hover-gold: #E5B800;
+            --near-black: #1A1A1A;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-light: #E5E7EB;
+            --white: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            background-color: #F9FAFB;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            background: var(--primary-purple);
+            color: white;
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Jost', sans-serif;
+            font-size: 3rem;
+            margin: 0;
+            letter-spacing: -0.03em;
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-light);
+        }
+
+        h2 {
+            font-family: 'Jost', sans-serif;
+            color: var(--primary-purple);
+            border-bottom: 2px solid var(--action-yellow);
+            display: inline-block;
+            margin-bottom: 30px;
+            letter-spacing: -0.03em;
+        }
+
+        /* Color Swatches */
+        .swatch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .swatch {
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid var(--border-light);
+        }
+
+        .swatch-code {
+            display: block;
+            font-size: 12px;
+            font-family: monospace;
+            margin-top: 10px;
+        }
+
+        /* Typography */
+        .type-sample { margin-bottom: 20px; }
+        .label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 5px; }
+        
+        .h1-sample { font-family: 'Jost'; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; color: var(--primary-purple); margin: 0; }
+        .body-sample { font-family: 'Plus Jakarta Sans'; font-size: 18px; line-height: 1.6; }
+        .cta-sample { font-family: 'Space Grotesk'; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+
+        /* UI Components */
+        .card-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-purple);
+            box-shadow: 0 20px 40px rgba(112, 56, 171, 0.08);
+            transform: translateY(-8px);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--action-yellow);
+            color: var(--near-black);
+            padding: 16px 32px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--hover-gold);
+        }
+
+        code {
+            background: #f1f1f1;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Ready2Clean</h1>
+    <p>Brand Playbook v2.0 | Commercial Janitorial Excellence</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2>Color Palette</h2>
+        <div class="swatch-grid">
+            <div class="swatch" style="background: #7038AB; color: white;">Purple<span class="swatch-code">#7038AB</span></div>
+            <div class="swatch" style="background: #FCCF1D; color: #1A1A1A;">Yellow<span class="swatch-code">#FCCF1D</span></div>
+            <div class="swatch" style="background: #1A1A1A; color: white;">Subheads<span class="swatch-code">#1A1A1A</span></div>
+            <div class="swatch" style="background: #333333; color: white;">Body Text<span class="swatch-code">#333333</span></div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Typography System</h2>
+        <div class="type-sample">
+            <span class="label">Primary Heading (Jost Bold -0.03em)</span>
+            <p class="h1-sample">Commercial Cleaning Redefined</p>
+        </div>
+        <div class="type-sample">
+            <span class="label">Body Text (Plus Jakarta Sans 1.6 Line Height)</span>
+            <p class="body-sample">We provide specialized janitorial services for high-rise buildings, strata complexes, and commercial offices across British Columbia.</p>
+        </div>
+        <div class="type-sample">
+            <span class="label">Accent/Button (Space Grotesk Uppercase 0.1em)</span>
+            <p class="cta-sample">Request a Facility Audit</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Interactive UI Elements</h2>
+        <p>Hover over the card to see the <code>Soft Purple Lift</code> shadow effect.</p>
+        <div class="card-demo">
+            <div class="service-card">
+                <span class="label">Service</span>
+                <h3 style="font-family:'Jost'; margin: 10px 0;">Office After Hours</h3>
+                <p class="body-sample" style="font-size: 16px;">Detailed cleaning that ensures your team starts every day in a pristine workspace.</p>
+                <a href="#" class="btn-primary" style="margin-top: 20px; display: block; text-align: center;">Get a Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Privacy & Trust Summary</h2>
+        <ul class="body-sample">
+            <li><strong>Data Retention:</strong> Leads purged after 24 months; Financials kept for 7 years.</li>
+            <li><strong>Access Security:</strong> Facility codes are encrypted and restricted to assigned staff.</li>
+            <li><strong>Marketing:</strong> No third-party selling. SMS opt-in data is strictly internal.</li>
+        </ul>
+    </section>
+
+</div>
+
+</body>
+</html>
