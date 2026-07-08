@@ -3,11 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ready2Clean | Brand Playbook v2.0</title>
+    <title>Ready2Clean | Brand Playbook v2.0 (Living Style Guide)</title>
     
+    <!-- Google Fonts Links -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700&family=Outfit:wght@500&family=Plus+Jakarta+Sans:wght@400&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
     <style>
+        /* --- Brand CSS Variables (Playbook v2.0) --- */
         :root {
             --primary-purple: #7038AB;
             --hover-purple: #8B4FD1;
@@ -18,100 +22,245 @@
             --text-muted: #666666;
             --border-light: #E5E7EB;
             --white: #FFFFFF;
+            
+            /* UI Spacing & Radius specs */
+            --radius-button: 4px;
+            --radius-card: 8px;
+            --border-thin: 1px;
+            --border-thick: 2px;
         }
 
-        * { box-sizing: border-box; }
+        /* --- Global Reset & Foundation --- */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0;
+        }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             color: var(--text-main);
             line-height: 1.6;
-            margin: 0;
             background-color: #F9FAFB;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
+        /* --- Layout Structure --- */
         header {
             background: var(--primary-purple);
-            color: white;
-            padding: 60px 5%;
+            color: var(--white);
+            padding: 80px 5%;
             text-align: center;
+            border-bottom: 4px solid var(--action-yellow);
         }
 
         header h1 {
             font-family: 'Jost', sans-serif;
-            font-size: 3rem;
-            margin: 0;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
             letter-spacing: -0.03em;
-            color: white;
+        }
+
+        header p {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            opacity: 0.9;
         }
 
         .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 24px;
         }
 
         section {
-            background: white;
-            padding: 40px;
-            border-radius: 8px;
-            margin-bottom: 40px;
-            border: 1px solid var(--border-light);
+            background: var(--white);
+            padding: 50px;
+            border-radius: var(--radius-card);
+            margin-bottom: 50px;
+            border: var(--border-thin) solid var(--border-light);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
         }
 
+        .section-intro {
+            margin-bottom: 35px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* --- Shared UI Components --- */
         h2 {
             font-family: 'Jost', sans-serif;
+            font-size: 2rem;
             color: var(--primary-purple);
-            border-bottom: 2px solid var(--action-yellow);
-            display: inline-block;
-            margin-bottom: 30px;
+            margin-bottom: 15px;
             letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        /* Color Swatches */
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: var(--action-yellow);
+            border-radius: 50%;
+        }
+
+        hr {
+            border: 0;
+            height: var(--border-thin);
+            background: var(--border-light);
+            margin: 30px 0;
+        }
+
+        /* --- Color Swatch Grid --- */
+        .swatch-group-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            margin: 25px 0 15px 0;
+            color: var(--near-black);
+            font-weight: 500;
+        }
+
         .swatch-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
         }
 
         .swatch {
-            border-radius: 8px;
-            padding: 20px;
-            text-align: center;
-            font-weight: bold;
-            border: 1px solid var(--border-light);
+            border-radius: var(--radius-card);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 140px;
+            border: var(--border-thin) solid var(--border-light);
+            position: relative;
+        }
+
+        .swatch-info h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
         }
 
         .swatch-code {
-            display: block;
-            font-size: 12px;
             font-family: monospace;
-            margin-top: 10px;
+            font-size: 13px;
+            letter-spacing: 0.05em;
         }
 
-        /* Typography */
-        .type-sample { margin-bottom: 20px; }
-        .label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 5px; }
-        
-        .h1-sample { font-family: 'Jost'; font-size: 48px; font-weight: 700; letter-spacing: -0.03em; color: var(--primary-purple); margin: 0; }
-        .body-sample { font-family: 'Plus Jakarta Sans'; font-size: 18px; line-height: 1.6; }
-        .cta-sample { font-family: 'Space Grotesk'; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+        /* --- Specification Tables --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
 
-        /* UI Components */
-        .card-demo {
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: var(--border-thin) solid var(--border-light);
+        }
+
+        th {
+            background-color: #F9FAFB;
+            font-family: 'Outfit', sans-serif;
+            color: var(--near-black);
+            font-weight: 500;
+        }
+
+        /* --- Typography Living Samples --- */
+        .spec-badge {
+            background: #F3F4F6;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--text-muted);
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .h1-sample {
+            font-family: 'Jost', sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            color: var(--primary-purple);
+        }
+
+        .h2-sample {
+            font-family: 'Jost', sans-serif;
+            font-size: 40px;
+            font-weight: 600;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            color: var(--primary-purple);
+        }
+
+        .h3-sample {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--near-black);
+        }
+
+        .body-sample {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        .accent-sample {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--near-black);
+        }
+
+        /* --- Components Live Sandbox --- */
+        .sandbox-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
         }
 
+        /* Live Card Styling */
         .service-card {
-            background: white;
+            background: var(--white);
             padding: 40px;
-            border-radius: 8px;
-            border: 1px solid var(--border-light);
+            border-radius: var(--radius-card);
+            border: var(--border-thin) solid var(--border-light);
             transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--action-yellow);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
         }
 
         .service-card:hover {
@@ -120,6 +269,11 @@
             transform: translateY(-8px);
         }
 
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Live Interactive Buttons */
         .btn-primary {
             display: inline-block;
             font-family: 'Space Grotesk', sans-serif;
@@ -129,22 +283,110 @@
             text-transform: uppercase;
             letter-spacing: 0.1em;
             font-weight: 700;
-            border-radius: 4px;
-            text-decoration: none;
-            transition: 0.3s ease;
-            cursor: pointer;
+            border-radius: var(--radius-button);
             border: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
         }
 
-        .btn-primary:hover {
+        .btn-primary:hover, .btn-primary:active {
             background-color: var(--hover-gold);
+            transform: translateY(-2px);
         }
 
-        code {
-            background: #f1f1f1;
-            padding: 2px 5px;
-            border-radius: 4px;
-            font-family: monospace;
+        .btn-secondary {
+            display: inline-block;
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--primary-purple);
+            color: var(--white);
+            padding: 16px 32px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            border-radius: var(--radius-button);
+            border: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-secondary:hover, .btn-secondary:active {
+            background-color: var(--hover-purple);
+            transform: translateY(-2px);
+        }
+
+        /* Live Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 16px;
+            border: var(--border-thin) solid var(--border-light);
+            border-radius: var(--radius-button);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            color: var(--text-main);
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border: var(--border-thick) solid var(--primary-purple);
+        }
+
+        /* --- Privacy Content Rules --- */
+        .trust-list {
+            list-style-type: none;
+        }
+
+        .trust-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 20px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.05rem;
+        }
+
+        .trust-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary-purple);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* --- Responsive Structural Design Adjustments --- */
+        @media (max-width: 1024px) {
+            .container { margin: 40px auto; }
+            section { padding: 40px 32px; }
+            .h1-sample { font-size: 48px; }
+            .h2-sample { font-size: 32px; }
+            .h3-sample { font-size: 22px; }
+        }
+
+        @media (max-width: 480px) {
+            header { padding: 60px 20px; }
+            header h1 { font-size: 2.5rem; }
+            section { padding: 30px 20px; }
+            .h1-sample { font-size: 36px; }
+            .h2-sample { font-size: 28px; }
+            .h3-sample { font-size: 20px; }
+            .body-sample { font-size: 16px; }
         }
     </style>
 </head>
@@ -152,56 +394,291 @@
 
 <header>
     <h1>Ready2Clean</h1>
-    <p>Brand Playbook v2.0 | Commercial Janitorial Excellence</p>
+    <p>Living Brand Playbook v2.0 | Digital Execution Design</p>
 </header>
 
 <div class="container">
 
+    <!-- Section 1: Brand Strategy Vibe -->
     <section>
-        <h2>Color Palette</h2>
+        <h2>Visual Strategy &amp; Vibe</h2>
+        <p class="body-sample">
+            The design layout parameters for Ready2Clean are governed completely by <strong>"The Geometric Grid."</strong> 
+            To project an image of absolute precision, hygiene, and elite corporate compliance, the entire system relies on strict geometric spacing rules. 
+            By modifying default font kerning behaviors to be intentionally tight on structural titles, we capture the premium aesthetic footprint of the brand's iconic <em>Avant Garde</em> logo.
+        </p>
+    </section>
+
+    <!-- Section 2: Full Color Swatches Hierarchy -->
+    <section>
+        <h2>Color Palette Hierarchy</h2>
+        <p class="section-intro">Every hex parameter mapped across standard component states, text profiles, and structural dividers.</p>
+        
+        <h3 class="swatch-group-title">Primary Core Brand &amp; UI Action Channels</h3>
         <div class="swatch-grid">
-            <div class="swatch" style="background: #7038AB; color: white;">Purple<span class="swatch-code">#7038AB</span></div>
-            <div class="swatch" style="background: #FCCF1D; color: #1A1A1A;">Yellow<span class="swatch-code">#FCCF1D</span></div>
-            <div class="swatch" style="background: #1A1A1A; color: white;">Subheads<span class="swatch-code">#1A1A1A</span></div>
-            <div class="swatch" style="background: #333333; color: white;">Body Text<span class="swatch-code">#333333</span></div>
+            <div class="swatch" style="background: #7038AB; color: var(--white);">
+                <div class="swatch-info">
+                    <h4>Royal Purple</h4>
+                    <p style="font-size: 12px; opacity: 0.8;">Primary Titles &amp; Branding</p>
+                </div>
+                <span class="swatch-code">#7038AB</span>
+            </div>
+            <div class="swatch" style="background: #FCCF1D; color: var(--near-black);">
+                <div class="swatch-info">
+                    <h4>Action Yellow</h4>
+                    <p style="font-size: 12px; opacity: 0.8;">Primary CTA Base</p>
+                </div>
+                <span class="swatch-code">#FCCF1D</span>
+            </div>
         </div>
-    </section>
 
-    <section>
-        <h2>Typography System</h2>
-        <div class="type-sample">
-            <span class="label">Primary Heading (Jost Bold -0.03em)</span>
-            <p class="h1-sample">Commercial Cleaning Redefined</p>
+        <h3 class="swatch-group-title">Interactive Component Hover &amp; Active Equivalents</h3>
+        <div class="swatch-grid">
+            <div class="swatch" style="background: #8B4FD1; color: var(--white);">
+                <div class="swatch-info">
+                    <h4>Hover Purple</h4>
+                    <p style="font-size: 12px; opacity: 0.8;">Purple Interactive State</p>
+                </div>
+                <span class="swatch-code">#8B4FD1</span>
+            </div>
+            <div class="swatch" style="background: #E5B800; color: var(--near-black);">
+                <div class="swatch-info">
+                    <h4>Hover Gold</h4>
+                    <p style="font-size: 12px; opacity: 0.8;">Yellow Interactive State</p>
+                </div>
+                <span class="swatch-code">#E5B800</span>
+            </div>
         </div>
-        <div class="type-sample">
-            <span class="label">Body Text (Plus Jakarta Sans 1.6 Line Height)</span>
-            <p class="body-sample">We provide specialized janitorial services for high-rise buildings, strata complexes, and commercial offices across British Columbia.</p>
-        </div>
-        <div class="type-sample">
-            <span class="label">Accent/Button (Space Grotesk Uppercase 0.1em)</span>
-            <p class="cta-sample">Request a Facility Audit</p>
-        </div>
-    </section>
 
-    <section>
-        <h2>Interactive UI Elements</h2>
-        <p>Hover over the card to see the <code>Soft Purple Lift</code> shadow effect.</p>
-        <div class="card-demo">
-            <div class="service-card">
-                <span class="label">Service</span>
-                <h3 style="font-family:'Jost'; margin: 10px 0;">Office After Hours</h3>
-                <p class="body-sample" style="font-size: 16px;">Detailed cleaning that ensures your team starts every day in a pristine workspace.</p>
-                <a href="#" class="btn-primary" style="margin-top: 20px; display: block; text-align: center;">Get a Quote</a>
+        <h3 class="swatch-group-title">Text Element Contrast Palette</h3>
+        <div class="swatch-grid">
+            <div class="swatch" style="background: #1A1A1A; color: var(--white);">
+                <div class="swatch-info">
+                    <h4>Near Black</h4>
+                    <p style="font-size: 12px; opacity: 0.8;">H3 Headlines &amp; CTA Text</p>
+                </div>
+                <span class="swatch-code">#1A1A1A</span>
+            </div>
+            <div class="swatch" style="background: #333333; color: var(--white);">
+                <div class="swatch-info">
+                    <h4>Soft Charcoal</h4>
+                    <p style="font-size: 12px; opacity: 0.8;">Primary Paragraph Text</p>
+                </div>
+                <span class="swatch-code">#333333</span>
+            </div>
+            <div class="swatch" style="background: #666666; color: var(--white);">
+                <div class="swatch-info">
+                    <h4>Medium Grey</h4>
+                    <p style="font-size: 12px; opacity: 0.8;">Captions &amp; Disclaimers</p>
+                </div>
+                <span class="swatch-code">#666666</span>
+            </div>
+        </div>
+
+        <h3 class="swatch-group-title">Structural Layout Framework</h3>
+        <div class="swatch-grid">
+            <div class="swatch" style="background: #E5E7EB; color: var(--near-black);">
+                <div class="swatch-info">
+                    <h4>Light Grey</h4>
+                    <p style="font-size: 12px; opacity: 0.8;">Standard Borders &amp; Rules</p>
+                </div>
+                <span class="swatch-code">#E5E7EB</span>
             </div>
         </div>
     </section>
 
+    <!-- Section 3: Typography System Scaling Metrics -->
     <section>
-        <h2>Privacy & Trust Summary</h2>
-        <ul class="body-sample">
-            <li><strong>Data Retention:</strong> Leads purged after 24 months; Financials kept for 7 years.</li>
-            <li><strong>Access Security:</strong> Facility codes are encrypted and restricted to assigned staff.</li>
-            <li><strong>Marketing:</strong> No third-party selling. SMS opt-in data is strictly internal.</li>
+        <h2>Typography Scaling Metrics</h2>
+        <p class="section-intro">Responsive design matrix utilizing specific type sizing targets across major client viewing environments.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Element</th>
+                    <th>Font Family</th>
+                    <th>Weight</th>
+                    <th>Desktop Size</th>
+                    <th>Tablet Size</th>
+                    <th>Mobile Size</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>H1 (Hero)</strong></td>
+                    <td>Jost</td>
+                    <td>700 Bold</td>
+                    <td>64px</td>
+                    <td>48px</td>
+                    <td>36px</td>
+                </tr>
+                <tr>
+                    <td><strong>H2 (Section)</strong></td>
+                    <td>Jost</td>
+                    <td>600 Semi-Bold</td>
+                    <td>40px</td>
+                    <td>32px</td>
+                    <td>28px</td>
+                </tr>
+                <tr>
+                    <td><strong>H3 (Subhead)</strong></td>
+                    <td>Outfit</td>
+                    <td>500 Medium</td>
+                    <td>24px</td>
+                    <td>22px</td>
+                    <td>20px</td>
+                </tr>
+                <tr>
+                    <td><strong>Body (Main)</strong></td>
+                    <td>Plus Jakarta Sans</td>
+                    <td>400 Regular</td>
+                    <td>18px</td>
+                    <td>18px</td>
+                    <td>16px</td>
+                </tr>
+                <tr>
+                    <td><strong>Labels / CTAs</strong></td>
+                    <td>Space Grotesk</td>
+                    <td>700 Bold</td>
+                    <td>14px (Caps)</td>
+                    <td>14px (Caps)</td>
+                    <td>14px (Caps)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h3 class="swatch-group-title">Living Typographic Renderings</h3>
+        
+        <div style="margin-bottom: 25px;">
+            <span class="spec-badge">H1 Heading Token • Letter Spacing: -0.03em • Line Height: 1.2</span>
+            <div class="h1-sample">Transforming Workspaces</div>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <span class="spec-badge">H2 Heading Token • Letter Spacing: -0.02em • Line Height: 1.3</span>
+            <div class="h2-sample">Elite Commercial Janitorial</div>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <span class="spec-badge">H3 Title Token • Line Height: 1.4</span>
+            <div class="h3-sample">Strata Complex Asset Maintenance</div>
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <span class="spec-badge">Paragraph Text Token • Line Height: 1.6 (Unitless)</span>
+            <div class="body-sample">
+                Our operations platform builds transparency directly into the commercial framework. Property managers receive localized, automated facility data sheets immediately following service execution cycles, satisfying the operational tracking requirements of British Columbia commercial portfolios.
+            </div>
+        </div>
+
+        <div>
+            <span class="spec-badge">CTA Action Token • Letter Spacing: 0.1em • Text-Transform: Uppercase</span>
+            <div class="accent-sample">Initialize Digital Space Audit</div>
+        </div>
+    </section>
+
+    <!-- Section 4: UI Structural Components Sandbox -->
+    <section>
+        <h2>UI Structural Components Sandbox</h2>
+        <p class="section-intro">Interactive structural layout guidelines covering border-radius parameters, padding configurations, and hover properties.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Component Type</th>
+                    <th>Border Width</th>
+                    <th>Border Radius</th>
+                    <th>Desktop Padding Matrix</th>
+                    <th>Tablet Padding Matrix</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Section Container</strong></td>
+                    <td>None</td>
+                    <td>None</td>
+                    <td>100px Top/Bottom • 5% Sides</td>
+                    <td>80px Top/Bottom • 32px Sides</td>
+                </tr>
+                <tr>
+                    <td><strong>Service Cards</strong></td>
+                    <td>1px Fixed</td>
+                    <td>8px Rounded</td>
+                    <td>40px All Quadrants</td>
+                    <td>32px All Quadrants</td>
+                </tr>
+                <tr>
+                    <td><strong>Interactive CTA Elements</strong></td>
+                    <td>None</td>
+                    <td>4px Sharp Sharp</td>
+                    <td>16px Top/Bottom • 32px Left/Right</td>
+                    <td>14px Top/Bottom • 28px Left/Right</td>
+                </tr>
+                <tr>
+                    <td><strong>Form Input Enclosures</strong></td>
+                    <td>1px Standard / 2px Focus</td>
+                    <td>4px Sharp Sharp</td>
+                    <td>16px Uniform Box Padding</td>
+                    <td>14px Uniform Box Padding</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h3 class="swatch-group-title">Live Element Sandbox (Test Interactive Hovers &amp; Focus Actions)</h3>
+        
+        <div class="sandbox-grid">
+            
+            <!-- Live Card Element -->
+            <div class="service-card">
+                <span class="accent-sample" style="color: var(--primary-purple); font-size: 12px;">Premium Token Card</span>
+                <h3 class="h3-sample" style="margin: 12px 0 8px 0;">Commercial Facilities</h3>
+                <p class="body-sample" style="font-size: 15px; margin-bottom: 25px;">
+                    Experience custom layout execution. Hover over this component window to test standard structural translation metrics.
+                </p>
+                <button class="btn-primary" style="width: 100%;">Interactive Action</button>
+            </div>
+
+            <!-- Live Form & Control Set -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="form-group">
+                    <label>Interactive Input Focus Field</label>
+                    <input type="text" placeholder="Click to verify 2px Focus border transition...">
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <label style="font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 500;">Alternate Interaction Profiles</label>
+                    <button class="btn-secondary">Secondary Action Profile</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 5: Legal & Privacy Trust Mapping -->
+    <section>
+        <h2>Privacy, Trust &amp; Technical Security Protocols</h2>
+        <p class="section-intro">Integration mapping ensuring complete alignment with PIPEDA guidelines and British Columbia Personal Information Protection Act (BC PIPA) mandates.</p>
+        
+        <ul class="trust-list">
+            <li>
+                <strong>Structured Lifecycle Data Retention:</strong> Prospective user data capture files and pipeline queries automatically delete from active customer management layers after exactly <strong>24 months</strong>. Financial billing records, commercial agreements, and CRA transactional data parameters undergo a mandatory lock for <strong>7 years</strong>.
+            </li>
+            <li>
+                <strong>Behind-the-Fence Physical Access Controls:</strong> All commercial physical access keys, digital fobs, and secure facility alarm combinations are kept in an encrypted format. Security data is distributed solely on a restricted, single-shift deployment schedule to assigned operations supervisors. Access data deletes within <strong>30 days</strong> of service termination.
+            </li>
+            <li>
+                <strong>Third-Party Commercial Non-Disclosure Rules:</strong> Client contact metrics and commercial profiling variables are never rented, sold, or distributed to downstream promotional partners. Mobile carrier compliance rules are maintained natively: SMS opt-in pathways are fully firewalled against external visibility. All sub-contracted partners operate under strict compliance flow-down agreements.
+            </li>
+            <li>
+                <strong>Mandatory Statutory Data Breach Protocols:</strong> In direct compliance with Canadian data notification laws, any platform security issue showing a verified threat matrix or "real risk of significant harm" triggers immediate operational protocols. Notifications go directly to the affected enterprise entities and the relevant Privacy Commissioner without unreasonable delay.
+            </li>
+            <li>
+                <strong>Proactive Client Update Communication:</strong> Responsibility for notification regarding operational policy amendments is maintained by the company. If any structural changes affect user visibility profiles, notification alerts go out immediately via official digital correspondence.
+            </li>
         </ul>
     </section>
 
